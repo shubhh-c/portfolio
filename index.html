@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHUBH CHAUDHARY | 3D Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="desktop">
+    <!-- Classic Desktop Icon (shown on wide screens) -->
+    <div class="desktop-icons" aria-label="Desktop icons">
+      <div class="desktop-icon" aria-hidden="true">
+        <img class="recycle-img" src="images/recycle-bin.png" alt="" />
+        <span class="desktop-icon-label">Recycle Bin</span>
+      </div>
+    </div>
+
+    <div class="window-stack">
+      <!-- Window 1: About / HI! -->
+      <section id="about" class="os-window" aria-labelledby="about-heading">
+        <div class="titlebar">
+          <div class="titlebar-left">
+            <span class="title-badge" aria-hidden="true">i</span>
+            <span class="title-text">SHUBH CHAUDHARY | ABOUT</span>
+          </div>
+        </div>
+
+        <div class="window-body">
+          <div class="about-layout">
+            <div>
+              <span class="hi-tag">HI!</span>
+              <h1 id="about-heading" class="profile-name">SHUBH CHAUDHARY</h1>
+              <p class="profile-sub">3D Designer · Delhi, India · Open for Internships</p>
+
+              <div class="inset-box">
+                <h2 class="box-heading">ABOUT :</h2>
+                <p class="about-text">
+                  I'm Shubh Chaudhary, a 3D designer passionate about creating objects and spaces.
+                  I love turning simple ideas into detailed digital worlds that people can explore
+                  and connect with.
+                </p>
+                <p class="about-text">
+                  I'm looking for a 3D design internship to challenge my creativity, collaborate
+                  with other artists, and turn my favorite hobby into a meaningful career.
+                </p>
+              </div>
+            </div>
+
+            <div class="side-stack">
+              <div class="inset-box">
+                <h2 class="box-heading">SKILLS :</h2>
+                <ul class="skill-tiles">
+                  <li class="skill-tile">
+                    <span class="skill-abbr">Ps</span>
+                    <span class="skill-name">Photoshop</span>
+                  </li>
+                  <li class="skill-tile">
+                    <span class="skill-abbr">Ae</span>
+                    <span class="skill-name">After Effects</span>
+                  </li>
+                  <li class="skill-tile">
+                    <span class="skill-abbr">Pr</span>
+                    <span class="skill-name">Premiere Pro</span>
+                  </li>
+                  <li class="skill-tile">
+                    <span class="skill-abbr">Cv</span>
+                    <span class="skill-name">Canva</span>
+                  </li>
+                  <li class="skill-tile">
+                    <span class="skill-abbr">Bl</span>
+                    <span class="skill-name">Blender</span>
+                  </li>
+                  <li class="skill-tile">
+                    <span class="skill-abbr">Fg</span>
+                    <span class="skill-name">Figma</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="inset-box">
+                <h2 class="box-heading">DIRECT :</h2>
+                <div class="quick-contact">
+                  <a href="mailto:shubhchaudhary20112007@gmail.com">shubhchaudhary20112007@gmail.com</a>
+                  <a href="tel:+919625617522">+919625617522</a>
+                  <a href="https://instagram.com/cerulean.png" target="_blank" rel="noopener noreferrer">
+                    @cerulean.png
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Window 2: Work Viewer -->
+      <section id="work" class="os-window" aria-labelledby="viewer-title">
+        <div class="titlebar">
+          <div class="titlebar-left">
+            <span class="title-badge" aria-hidden="true">&gt;</span>
+            <span id="viewer-window-title" class="title-text">PORTFOLIO</span>
+          </div>
+        </div>
+
+        <div class="window-body">
+          <div class="view-modes" role="group" aria-label="Image view mode">
+            <button type="button" class="mode-btn is-active" data-view-mode="render">Render</button>
+            <button type="button" class="mode-btn" data-view-mode="viewport">Viewport</button>
+          </div>
+
+          <div class="viewer-stage">
+            <button type="button" id="viewer-prev" class="retro-btn nav-arrow" aria-label="Previous artwork">
+              &lt;
+            </button>
+
+            <div class="artwork-frame">
+              <img id="viewer-img" src="" alt="Portfolio artwork" />
+            </div>
+
+            <button type="button" id="viewer-next" class="retro-btn nav-arrow" aria-label="Next artwork">
+              &gt;
+            </button>
+          </div>
+
+          <div class="viewer-meta">
+            <div>
+              <h2 id="viewer-title" class="viewer-title"></h2>
+              <p id="viewer-desc" class="viewer-desc"></p>
+            </div>
+          </div>
+
+          <div id="page-strip" class="page-strip" aria-label="Select artwork"></div>
+        </div>
+      </section>
+
+      <!-- Window 3: Contact (Details Only) -->
+      <section id="contact" class="os-window" aria-labelledby="contact-heading">
+        <div class="titlebar">
+          <div class="titlebar-left">
+            <span class="title-badge" aria-hidden="true">@</span>
+            <span class="title-text">CONTACT</span>
+          </div>
+        </div>
+
+        <div class="window-body">
+          <h2 id="contact-heading" class="box-heading">CONTACT DETAILS :</h2>
+
+          <div class="contact-cards">
+            <div class="contact-item">
+              <span class="contact-label">Email</span>
+              <a href="mailto:shubhchaudhary20112007@gmail.com" class="contact-val">
+                shubhchaudhary20112007@gmail.com
+              </a>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-label">Phone</span>
+              <a href="tel:+919625617522" class="contact-val">+919625617522</a>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-label">Instagram</span>
+              <a
+                href="https://instagram.com/cerulean.png"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-val"
+              >
+                @cerulean.png
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Bottom Taskbar -->
+  <footer class="taskbar">
+    <div class="taskbar-left">
+      <a href="#about" class="task-btn"># Start</a>
+      <a href="#work" class="task-btn">Work</a>
+      <a href="#contact" class="task-btn">Contact</a>
+    </div>
+
+    <div class="taskbar-status">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>Open for Internships</span>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
