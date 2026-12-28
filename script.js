@@ -110,6 +110,37 @@ function getActiveImage(item) {
   return item.file;
 }
 
+
+// Keep preloaded images in memory so switching artworks and Render/Viewport is instant
+const preloadedImages = new Map();
+
+function preloadUrl(url) {
+  if (!url || preloadedImages.has(url)) return;
+  const img = new Image();
+  img.decoding = "async";
+  img.src = url;
+  preloadedImages.set(url, img);
+}
+
+// Preload the current viewport plus nearby slides right away
+function preloadNeighbors() {
+  const current = ARTWORKS[currentSlide];
+  const prev = ARTWORKS[(currentSlide - 1 + ARTWORKS.length) % ARTWORKS.length];
+  const next = ARTWORKS[(currentSlide + 1) % ARTWORKS.length];
+  [current, prev, next].forEach((item) => {
+    preloadUrl(item.file);
+    if (item.viewport) preloadUrl(item.viewport);
+  });
+}
+
+// Quietly preload all remaining artworks in the background once the page has loaded
+function preloadAllImages() {
+  ARTWORKS.forEach((item) => {
+    preloadUrl(item.file);
+    if (item.viewport) preloadUrl(item.viewport);
+  });
+}
+
 // Update the title, image, description, and active buttons in the Work window
 function renderSlide() {
   const item = ARTWORKS[currentSlide];
@@ -138,6 +169,8 @@ function renderSlide() {
   document.querySelectorAll(".page-btn").forEach((btn, idx) => {
     btn.setAttribute("aria-current", idx === currentSlide ? "true" : "false");
   });
+
+  preloadNeighbors();
 }
 
 // Automatically build the 01, 02, 03... buttons from your ARTWORKS list
@@ -183,3 +216,5 @@ document.addEventListener("DOMContentLoaded", () => {
     renderSlide();
   });
 });
+
+window.addEventListener("load", preloadAllImages);
