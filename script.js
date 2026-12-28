@@ -21,7 +21,7 @@ const ARTWORKS = [
     description: "Face Mask, Face Oil, and Retinoid Cream product visualization set."
   },
   {
-    title: "KUSHAN'S APARTMENT",
+    title: "RUNDOWN APARTMENT",
     tools: "Blender, Ps",
     file: "images/kushans-apartment-render.jpg",
     viewport: "images/kushans-apartment-viewport.jpg",
